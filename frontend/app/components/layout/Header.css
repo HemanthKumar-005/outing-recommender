@@ -527,11 +527,174 @@
   }
 }
 
+/* Gen-Z / Classic Mode Switcher Pill (placed right before Login) */
+.site-genz-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: "Space Grotesk", var(--font-body);
+  color: #c8ff29;
+  background: linear-gradient(135deg, #111422 0%, #1d1536 100%);
+  border: 1.5px solid rgba(168, 85, 247, 0.55);
+  box-shadow: 0 4px 14px -3px rgba(139, 92, 246, 0.45);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.site-genz-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  border-color: #c8ff29;
+  box-shadow: 0 6px 20px -3px rgba(200, 255, 41, 0.45);
+  color: #ffffff;
+}
+
+.site-classic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  color: #123F35;
+  background: #FFF8EF;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.35);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+
+.site-classic-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  background: #DDF3E9;
+}
+
 @media (max-width: 520px) {
   .site-brand-tagline {
     display: none;
+  }
+  .site-planner-btn,
+  .site-genz-btn,
+  .site-classic-btn {
+    padding: 6px 10px;
+    font-size: 0.76rem;
   }
   .site-planner-btn {
     display: none;
   }
 }
+
+/* =========================================================================
+   Gen-Z Flashy Dark Glass Header Mode (Landing Page Only)
+   ========================================================================= */
+
+.site-header.landing-header-mode {
+  background: rgba(9, 10, 18, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+.site-header.landing-header-mode.scrolled {
+  background: rgba(9, 10, 18, 0.90);
+  border-bottom-color: rgba(200, 255, 41, 0.25);
+  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(0, 245, 212, 0.18);
+}
+
+.site-header.landing-header-mode .site-brand-logo {
+  background: linear-gradient(135deg, #c8ff29 0%, #00f5d4 100%);
+  color: #090a12;
+  font-family: "Syne", var(--font-display);
+  font-weight: 800;
+  box-shadow: 0 0 22px rgba(200, 255, 41, 0.45);
+}
+
+.site-header.landing-header-mode .site-brand-name {
+  color: #f8fafc;
+  font-family: "Syne", var(--font-display);
+  font-weight: 800;
+}
+
+.site-header.landing-header-mode .site-brand-tagline {
+  color: #00f5d4;
+}
+
+.site-header.landing-header-mode .site-nav-link {
+  color: #cbd5e1;
+  font-family: "Space Grotesk", var(--font-body);
+  font-weight: 600;
+}
+
+.site-header.landing-header-mode .site-nav-link:hover {
+  color: #c8ff29;
+  background: rgba(200, 255, 41, 0.08);
+}
+
+.site-header.landing-header-mode .site-nav-link::after {
+  background: linear-gradient(90deg, #c8ff29, #00f5d4);
+}
+
+.site-header.landing-header-mode .site-login-btn {
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.site-header.landing-header-mode .site-login-btn:hover {
+  border-color: #00f5d4;
+  color: #00f5d4;
+  background: rgba(0, 245, 212, 0.08);
+}
+
+.site-header.landing-header-mode .site-signup-btn,
+.site-header.landing-header-mode .site-planner-btn {
+  background: linear-gradient(135deg, #c8ff29 0%, #00f5d4 100%);
+  color: #090a12;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(200, 255, 41, 0.35);
+}
+
+.site-header.landing-header-mode .site-signup-btn:hover,
+.site-header.landing-header-mode .site-planner-btn:hover {
+  box-shadow: 0 0 30px rgba(0, 245, 212, 0.55);
+}
+
+.site-header.landing-header-mode .user-menu-trigger {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+}
+
+.site-header.landing-header-mode .user-menu-name,
+.site-header.landing-header-mode .user-menu-chevron {
+  color: #f8fafc;
+}
+
+.site-header.landing-header-mode .hamburger-line {
+  background-color: #f8fafc;
+}
+
+.site-header.landing-header-mode .site-mobile-toggle {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.site-header.landing-header-mode .site-mobile-drawer {
+  background: rgba(9, 10, 18, 0.97);
+  border-bottom-color: rgba(200, 255, 41, 0.2);
+}
+
+.site-header.landing-header-mode .site-mobile-link {
+  color: #e2e8f0;
+}
+
+.site-header.landing-header-mode .site-mobile-link:hover {
+  background: rgba(200, 255, 41, 0.1);
+  color: #c8ff29;
+}
+

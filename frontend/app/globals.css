@@ -4,5 +4,6 @@
 @import './styles/forms.css';
 @import './styles/animations.css';
 @import './styles/landing.css';
+@import './styles/genz-landing.css';
 @import './styles/auth.css';
 @import './components/layout/Header.css';

@@ -8,7 +8,7 @@ import UserMenu from "./UserMenu";
 
 export default function Header() {
   const pathname = usePathname();
-  const { status, isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -32,37 +32,40 @@ export default function Header() {
   }
 
   const isLandingPage = pathname === "/";
+  const isGenZPage = pathname === "/genz";
   const isPlanner = pathname === "/planner";
 
   return (
-    <header className={`site-header ${scrolled ? "scrolled" : ""} ${isPlanner ? "planner-header-mode" : ""}`}>
+    <header className={`site-header ${scrolled ? "scrolled" : ""} ${isPlanner ? "planner-header-mode" : ""} ${isGenZPage ? "landing-header-mode" : ""}`}>
       <div className="site-header-container">
         {/* Brand Logo & Name */}
-        <Link href="/" className="site-brand" aria-label="Nearby & Co. Homepage">
+        <Link href={isGenZPage ? "/genz" : "/"} className="site-brand" aria-label="Nearby & Co. Homepage">
           <div className="site-brand-logo" aria-hidden="true">
             N
           </div>
           <div className="site-brand-text">
             <span className="site-brand-name">Nearby &amp; Co.</span>
-            <span className="site-brand-tagline">Discover · Explore · Experience</span>
+            <span className="site-brand-tagline">
+              {isGenZPage ? "Discover · Vibe · Pull Up" : "Discover · Explore · Experience"}
+            </span>
           </div>
         </Link>
 
         {/* Desktop Navigation Links */}
         <nav className="site-nav" aria-label="Main Navigation">
-          {isLandingPage ? (
+          {isLandingPage || isGenZPage ? (
             <>
               <a href="#how-it-works" className="site-nav-link">
-                How It Works
+                {isGenZPage ? "The 4 Steps" : "How It Works"}
+              </a>
+              <a href="#travel-routes" className="site-nav-link">
+                {isGenZPage ? "Route Radar" : "Routes"}
               </a>
               <a href="#preview" className="site-nav-link">
-                Discover Places
+                {isGenZPage ? "Vibe Check" : "Discover Places"}
               </a>
-              <a href="#budget" className="site-nav-link">
-                Budget Matching
-              </a>
-              <a href="#travel" className="site-nav-link">
-                Travel-Smart
+              <a href="#travel-smart" className="site-nav-link">
+                {isGenZPage ? "AI Engine" : "Travel-Smart"}
               </a>
               <a href="#faq" className="site-nav-link">
                 FAQ
@@ -83,8 +86,21 @@ export default function Header() {
           )}
         </nav>
 
-        {/* Authentication Controls */}
+        {/* Auth & Mode Controls */}
         <div className="site-auth-actions">
+          {/* Gen-Z / Classic UI Switcher Button right before Login */}
+          {isGenZPage ? (
+            <Link href="/" className="site-classic-btn" title="Switch back to Classic UI">
+              <span aria-hidden="true">🌿</span>
+              <span>Classic UI</span>
+            </Link>
+          ) : (
+            <Link href="/genz" className="site-genz-btn" title="Open Drip Check — the animated Gen-Z experience">
+              <span aria-hidden="true">⚡</span>
+              <span>Drip Check</span>
+            </Link>
+          )}
+
           {isLoading ? (
             <div className="site-auth-skeleton" aria-hidden="true" />
           ) : isAuthenticated ? (
@@ -127,7 +143,10 @@ export default function Header() {
         <div className="site-mobile-drawer fade-in">
           <nav className="site-mobile-nav">
             <Link href="/" className="site-mobile-link" onClick={() => setMobileMenuOpen(false)}>
-              Home
+              Home (Classic UI)
+            </Link>
+            <Link href="/genz" className="site-mobile-link" onClick={() => setMobileMenuOpen(false)}>
+              ⚡ Drip Check
             </Link>
             <Link href="/planner" className="site-mobile-link" onClick={() => setMobileMenuOpen(false)}>
               Outing Planner
@@ -135,13 +154,13 @@ export default function Header() {
             <Link href="/model-card" className="site-mobile-link" onClick={() => setMobileMenuOpen(false)}>
               How It Works
             </Link>
-            {isLandingPage && (
+            {(isLandingPage || isGenZPage) && (
               <>
                 <a href="#preview" className="site-mobile-link" onClick={() => setMobileMenuOpen(false)}>
                   Discover Places
                 </a>
-                <a href="#budget" className="site-mobile-link" onClick={() => setMobileMenuOpen(false)}>
-                  Budget Matching
+                <a href="#travel-smart" className="site-mobile-link" onClick={() => setMobileMenuOpen(false)}>
+                  Travel-Smart
                 </a>
                 <a href="#faq" className="site-mobile-link" onClick={() => setMobileMenuOpen(false)}>
                   FAQ

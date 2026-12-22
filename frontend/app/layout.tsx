@@ -1,15 +1,15 @@
-import Link from "next/link";
 import "./globals.css";
 import type { Metadata } from "next";
 import ServiceWorkerRegistration from "./components/ServiceWorkerRegistration";
 import { AuthProvider } from "./context/AuthContext";
 import Header from "./components/layout/Header";
+import SiteFooter from "./components/layout/SiteFooter";
 import ScrollProgress from "./components/ScrollProgress";
 import CursorBlob from "./components/CursorBlob";
 
 export const metadata: Metadata = {
   title: "Nearby & Co. — Outing Concierge",
-  description: "A private booking desk for wherever you're headed tonight.",
+  description: "Drop the pin, match the vibe, and go outside. Context-aware outing planner for Bengaluru.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -37,21 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           {children}
         </AuthProvider>
-        <footer style={{ textAlign: "center", padding: "2rem clamp(20px, 3.5vw, 40px)", fontSize: "0.82rem", color: "var(--on-paper-muted)", borderTop: "1px solid var(--hairline-paper)", background: "var(--surface-soft)" }}>
-          <div style={{ maxWidth: "1240px", margin: "0 auto", display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "8px" }}>
-            <Link href="/">Home</Link>
-            <span>·</span>
-            <Link href="/planner">Planner</Link>
-            <span>·</span>
-            <Link href="/model-card">Model Card</Link>
-            <span>·</span>
-            <Link href="/privacy">Privacy Policy</Link>
-            <span>·</span>
-            <Link href="/terms">Terms of Service</Link>
-            <span>·</span>
-            <span>Venue data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors (ODbL)</span>
-          </div>
-        </footer>
+        <SiteFooter />
         <ServiceWorkerRegistration />
       </body>
     </html>
